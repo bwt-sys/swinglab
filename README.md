@@ -64,3 +64,16 @@ Angles are computed in the video's pixel space, so vertical and horizontal clips
   recorded, or some frame steps will repeat or skip frames.
 - iPhone `.mov` files recorded in HEVC play in Safari but may not play in Chrome or Firefox.
   Use "Most Compatible" capture, or export to H.264 MP4.
+
+## My Walks (`public/mom/`)
+
+A separate, self-contained phone app that shares this site's hosting: a walk tracker with large
+breakfast / lunch / dinner buttons, a weekly view, a monthly calendar, and backup export and restore.
+Plain HTML with no build step or dependencies. It is served at `<site>/mom/` (locally, open
+http://localhost:3000/mom/index.html).
+
+- **Data** stays on the phone, in `localStorage` under `mom-walks`. Nothing is uploaded.
+- **Install it from Safari with Add to Home Screen before using it.** iPhones keep a home-screen
+  app's data separate from Safari's, so walks marked in Safari don't appear in the installed app.
+- **Don't move the `/mom/` URL.** The home-screen icon points at it.
+- `sw.js` makes it work offline. An update appears the second time the app is opened after a deploy.
